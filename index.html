@@ -1,0 +1,95 @@
+<html>
+<head>
+    <title>ujian genap algoritma</title>
+</head>
+<body>
+    <script>
+let totalTransaksi = parseInt(prompt("Masukkan total transaksi:"));
+let dataTransaksi = [];
+
+let totaldiskon = 0;
+let totalpendapatan = 0;
+
+for (let i = 0; i < totalTransaksi; i++) {
+
+    console.log(`=== Transaksi ke-${i + 1} ===`);
+
+    let jenisbaju = prompt("Masukkan jenis baju:");
+    let hargasatuan = parseInt(prompt("Masukkan harga satuan:"));
+    let totalbaju = parseInt(prompt("Masukkan jumlah baju:"));
+    let sesi = prompt("Masukkan sesi (pagi/siang/malam):");
+
+    let totalharga = hargasatuan * totalbaju;
+    let diskon = 0;
+
+    // ngitung diskon qaqa
+    if (sesi === "pagi") {
+        if (totalbaju <= 10) {
+            diskon = 0;
+        } else if (totalbaju <= 20) {
+            diskon =
+                (10 * hargasatuan * 0.05) +
+                ((totalbaju - 10) * hargasatuan * 0.10);
+        } else {
+            diskon =
+                (10 * hargasatuan * 0.05) +
+                (10 * hargasatuan * 0.12) +
+                ((totalbaju - 20) * hargasatuan * 0.22);
+        }
+    }
+    else if (sesi === "malam") {
+        if (totalbaju <= 10) {
+            diskon = totalbaju * hargasatuan * 0.15;
+        } else if (totalbaju <= 20) {
+            diskon =
+                (10 * hargasatuan * 0.15) +
+                ((totalbaju - 10) * hargasatuan * 0.25);
+        } else {
+            diskon =
+                (10 * hargasatuan * 0.15) +
+                (10 * hargasatuan * 0.25) +
+                ((totalbaju - 20) * hargasatuan * 0.35);
+        }
+    }
+    // siang = tidak ada diskon
+    else {
+        diskon = 0;
+    }
+
+    totalBayar = totalharga - diskon;
+	totaldiskon += diskon;
+    totalpendapatan += totalBayar;
+
+    
+    dataTransaksi.push({
+        jenisbaju,
+        hargasatuan,
+        totalbaju,
+        sesi,
+        totalharga,
+        diskon,
+        totalBayar
+    });
+
+    
+    console.log("Jenis Baju :", jenisbaju);
+    console.log("Harga Satuan :", hargasatuan);
+    console.log("Jumlah Baju Dibeli :", totalbaju);
+    console.log("Sesi Pembelian :", sesi);
+    console.log("Total Harga : Rp." + totalharga);
+    console.log("Diskon : Rp." + diskon);
+    console.log("Total Bayar : Rp." + totalBayar);
+}
+
+
+let ratarataPendapatan = totalpendapatan / totalTransaksi;
+
+console.log("=== REKAP AKHIR PENJUALAN ===");
+console.log("Total Transaksi :", totalTransaksi);
+console.log("Total Diskon : Rp." + totaldiskon);
+console.log("Total Pendapatan : Rp." + totalpendapatan);
+console.log("Rata-rata Pendapatan : Rp." + ratarataPendapatan);
+</script>
+
+</body>
+</html>
